@@ -3,7 +3,7 @@
 extends ResourceGP
 
 var effects_handler : StatusEffectsHandlerNew
-var parent : Node2D
+var parent : Node3D
 var effect_id : StringName = StringName(get_script().get_global_name())
 
 enum ActionType {

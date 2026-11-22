@@ -6,14 +6,14 @@ extends Node
 signal effect_added(effect:StatusEffect)
 signal effect_deleted(effect:StatusEffect)
 
-@onready var parent: Node2D = get_parent()
+@onready var parent: Node3D = get_parent()
 
 var effects: Dictionary[StatusEffect, StringName]
 var components : Dictionary[StringName, Node]
 
 var value_defaults : Dictionary[StringName, Variant] = {
-	"parent.scale": Vector2(1., 1.),
-	"parent.modulate": Color(1.0, 1.0, 1.0, 1.0)
+	"parent.scale": Vector3(1., 1., 1.),
+	"parent.sprite.modulate": Color(1.0, 1.0, 1.0, 1.0)
 }
 var value_statics : Dictionary[StringName, Variant]
 var effect_overrides : Dictionary[StringName, Variant]
@@ -63,7 +63,7 @@ func override_action(type: StatusEffect.ActionType) -> Dictionary[StringName, Va
 	for effect in _sort_priority():
 		effect.apply_dynamic(type)
 	parent.scale = effect_overrides.get("parent.scale")
-	parent.modulate = effect_overrides.get("parent.modulate")
+	parent.sprite.modulate = effect_overrides.get("parent.sprite.modulate")
 	return effect_overrides
 
 func delete_effect(effect:StatusEffect):

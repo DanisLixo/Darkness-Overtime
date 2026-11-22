@@ -1,18 +1,17 @@
 class_name Player
-extends CharacterBody2D
+extends CharacterBody3D
 
 @export var player_id : int = 0
-@export var interaction_area : Area2D
+@export var interaction_area : Area3D
 
 @export_group("Visuals")
-@export var sprite_joint: Node2D
-@export var sprite : AnimatedSprite2D
+@export var sprite_joint: Node3D
+@export var sprite : AnimatedSprite3D
 
 @export_group("Functionality")
 @export var movement_component : MovementComponent
 @export var input_component : InputComponent
 @export var state_machine : StateMachine
-@export var gun: Node2D
 @export var effects_handler: StatusEffectsHandlerNew
 @export var health_component: HealthComponent
 
@@ -29,9 +28,7 @@ var debug_info : Dictionary[String, Variant] = {
 	"physics_delta": "",
 	
 	"global_position": "",
-	"global_position_z": "",
 	"velocity": "",
-	"velocity_z": "",
 	"is_running": "",
 	
 	"input_direction": "",
@@ -49,7 +46,7 @@ func _process(_delta: float) -> void:
 		if (movement_component.direction.y == -1):
 			sprite.play("Y_idle-backwards")
 		else:
-			sprite.play("Y_idle")
+			sprite.play("idle_front")
 	
 	update_debug()
 
@@ -58,15 +55,15 @@ func _physics_process(_delta: float) -> void:
 
 #region Debug Function
 func update_debug() -> void:
-	
 	var text : String = ""
+	
 	for key in debug_info:
+		if (key.contains("input_direction")):
+			debug_info[key] = input_component.input_direction
 		if (key.contains("process")):
 			debug_info[key] = get_process_delta_time()
 		elif (key.contains("physics")):
 			debug_info[key] = get_physics_process_delta_time()
-		elif (key.contains("shot")):
-			debug_info[key] = gun.get(key)
 		elif (key.contains("effects")):
 			if (effects_handler == null):
 				continue

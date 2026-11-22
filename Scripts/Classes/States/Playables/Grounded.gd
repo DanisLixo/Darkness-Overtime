@@ -12,7 +12,7 @@ func process(_delta: float) -> void:
 		player.stateMachine.change_state("NoClip")
 
 func physics_process(delta: float) -> void:
-	if (movement_component.is_actually_on_floor()):
+	if (player.is_on_floor()):
 		on_floor()
 	else:
 		in_air()
@@ -29,13 +29,12 @@ func in_air() -> void:
 	pass
 
 func handle_movement(delta: float) -> void:
-	if (movement_component.is_actually_on_floor()):
+	if (player.is_on_floor()):
 		movement_component.move_direction(InputComponent.player_action_pressed(InputComponent.Action.RUN), input_component.input_direction)
 	#else:
 		#handle_air_movement(delta)
 		
 	player.move_and_slide()
-	movement_component.z_move(delta)
 
 #func handle_air_movement(delta: float) -> void:
 

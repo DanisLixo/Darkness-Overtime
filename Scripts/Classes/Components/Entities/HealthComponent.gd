@@ -3,7 +3,7 @@ extends Node
 class_name HealthComponent
 
 @export_range(0, 400) var max_health : int = 100
-@export var hurtbox : Area2D
+@export var hurtbox : Area3D
 @export var effect_handler : StatusEffectsHandlerNew
 
 signal changed_health
