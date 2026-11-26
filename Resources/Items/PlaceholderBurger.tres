@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cwroflorm2hd0"]
 
-[ext_resource type="Script" uid="uid://c3l5qnoxsuhmv" path="res://Scripts/Items/ItemData.gd" id="1_ie0lo"]
+[ext_resource type="Script" uid="uid://c3l5qnoxsuhmv" path="res://Scripts/Items/item_data.gd" id="1_ie0lo"]
 [ext_resource type="Script" uid="uid://cqfknksh4c5cl" path="res://Scripts/StatusEffects/Backend/StatusEffect.gd" id="2_ie0lo"]
 
 [resource]

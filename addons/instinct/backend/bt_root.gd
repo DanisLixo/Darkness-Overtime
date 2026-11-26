@@ -8,8 +8,11 @@ extends BehaviorTree
 @export_custom(PROPERTY_HINT_RANGE, "0.5, 20, suffix:per second") var tick_speed : float = 1:
 	set(new_val):
 		tick_speed = new_val
+		updates_per_second = 1. / tick_speed
 		
-var child : BehaviorTree
+@export var debug_mode : bool = false
+		
+@onready var child : BehaviorTree = get_child(0)
 var updates_per_second : float
 var time : float = 0
 
@@ -17,12 +20,12 @@ func _init() -> void:
 	updates_per_second = 1. / tick_speed
 	
 func _ready() -> void:
-	child = get_children()[0]
-	
+	if debug_mode:
+		BehaviorTreeViewer.add_behavior_tree(self)
 func _physics_process(delta: float) -> void:
 	time += delta
 	if time >= updates_per_second:
-		if not child:
+		if child and debug_mode:
 			var status = child._tick(delta)
 			print_debug(TickReturn.keys()[status])
 		time = 0

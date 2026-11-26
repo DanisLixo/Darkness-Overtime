@@ -4,14 +4,13 @@
 [ext_resource type="SpriteFrames" uid="uid://dstbpjjwgdoyc" path="res://Assets/Sprites/burnice_frames.res" id="2_i5s7n"]
 [ext_resource type="Script" uid="uid://c2ix8bdvegxs0" path="res://addons/instinct/backend/bt_root.gd" id="2_oj2yp"]
 [ext_resource type="Script" uid="uid://22436r0fxyq0" path="res://Scripts/Components/health_component.gd" id="3_3e5jl"]
-[ext_resource type="Script" uid="uid://ivjfsws13mv2" path="res://addons/instinct/backend/bt_parallel.gd" id="3_dtb8m"]
-[ext_resource type="Script" uid="uid://bjed0dunvyovu" path="res://addons/instinct/backend/bt_sequence.gd" id="3_p3p3h"]
-[ext_resource type="Script" uid="uid://dglbq0nykq7cm" path="res://addons/instinct/backend/bt_fallback.gd" id="4_j67q1"]
+[ext_resource type="Script" uid="uid://ivjfsws13mv2" path="res://addons/instinct/backend/control_flow/bt_parallel.gd" id="3_dtb8m"]
+[ext_resource type="Script" uid="uid://bjed0dunvyovu" path="res://addons/instinct/backend/control_flow/bt_sequence.gd" id="3_p3p3h"]
+[ext_resource type="Script" uid="uid://dglbq0nykq7cm" path="res://addons/instinct/backend/control_flow/bt_fallback.gd" id="4_j67q1"]
 [ext_resource type="Script" uid="uid://dme6dy3oa41bv" path="res://Scripts/Components/Movement/movement_component.gd" id="4_q1r2j"]
 [ext_resource type="Script" uid="uid://5i164ln224uq" path="res://Scripts/Components/hitbox_component.gd" id="5_fsq2d"]
-[ext_resource type="Script" uid="uid://bvn2q28wgvnak" path="res://addons/instinct/backend/bt_method_call.gd" id="7_oj2yp"]
-[ext_resource type="Script" uid="uid://yqgpcfj24t35" path="res://addons/instinct/backend/bt_condition.gd" id="8_dtb8m"]
-[ext_resource type="Script" uid="uid://0q4oe8d3roq1" path="res://addons/instinct/backend/bt_set_variable.gd" id="8_kh57i"]
+[ext_resource type="Script" uid="uid://0q4oe8d3roq1" path="res://addons/instinct/backend/leaf/bt_set_variable.gd" id="6_oj2yp"]
+[ext_resource type="Script" uid="uid://yqgpcfj24t35" path="res://addons/instinct/backend/leaf/bt_condition.gd" id="7_oj2yp"]
 [ext_resource type="Script" uid="uid://dnx14uq16xs8b" path="res://Scripts/Components/Movement/movement_stats.gd" id="8_mhewb"]
 [ext_resource type="Script" uid="uid://qe1ln67biqwt" path="res://Scenes/Entities/navigation_component.gd" id="9_ykooa"]
 [ext_resource type="Script" uid="uid://mooii5d2x7aq" path="res://Scripts/StatusEffects/Backend/EffectsHandler.gd" id="11_i5s7n"]
@@ -51,10 +50,12 @@ movement_component = NodePath("MovementComponent")
 
 [node name="BTRoot" type="Node" parent="." unique_id=1227821619]
 script = ExtResource("2_oj2yp")
-tick_speed = 0.5
+tick_speed = 10.0
 
 [node name="BTParallel" type="Node" parent="BTRoot" unique_id=1450869052]
 script = ExtResource("3_dtb8m")
+success_policy = 1
+failure_policy = 1
 
 [node name="Movement" type="Node" parent="BTRoot/BTParallel" unique_id=2034006048]
 script = ExtResource("4_j67q1")
@@ -62,19 +63,83 @@ script = ExtResource("4_j67q1")
 [node name="BTSequence" type="Node" parent="BTRoot/BTParallel/Movement" unique_id=1115178674]
 script = ExtResource("3_p3p3h")
 
-[node name="BTCondition" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=52644213]
-script = ExtResource("8_dtb8m")
-
-[node name="BTMethodCall" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=1355998623]
+[node name="Health<=50" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=3711424 node_paths=PackedStringArray("node")]
 script = ExtResource("7_oj2yp")
-
-[node name="BTSetVariable" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=1164735016 node_paths=PackedStringArray("node")]
-script = ExtResource("8_kh57i")
 node = NodePath("../../../../../HealthComponent")
+operator = 3
+variable = &"current_health"
+truthy_value = 50
+value_properties = Dictionary[StringName, Dictionary]({
+&"checker_value": {
+&"default": null,
+&"hint": 0,
+&"hint_string": "",
+&"type": -1
+},
+&"truthy_value": {
+&"default": 0,
+&"hint": 0,
+&"hint_string": "",
+&"type": 2
+}
+})
+metadata/_custom_type_script = "uid://yqgpcfj24t35"
+
+[node name="CheckPlayer" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=491524873]
+script = ExtResource("7_oj2yp")
+advanced_check = true
+code_block = "get_tree().get_node_count_in_group(\"Players\") != 0"
+value_properties = Dictionary[StringName, Dictionary]({
+&"checker_value": {
+&"default": null,
+&"hint": 0,
+&"hint_string": "",
+&"type": -1
+},
+&"truthy_value": {
+&"default": false,
+&"hint": 0,
+&"hint_string": "",
+&"type": -1
+}
+})
+metadata/_custom_type_script = "uid://yqgpcfj24t35"
+
+[node name="SetTargetToPlayer" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=353004646 node_paths=PackedStringArray("node")]
+script = ExtResource("6_oj2yp")
+node = NodePath("../../../../../NavigationComponent")
+advanced_set = true
+code_block = "navigation_component.set(\"target\", get_tree().get_first_node_in_group(\"Players\"))"
+value_properties = Dictionary[StringName, Dictionary]({
+&"getter_value": {
+&"default": Vector2(0, 0),
+&"hint": 0,
+&"hint_string": "",
+&"type": -1
+},
+&"new_value": {
+&"default": Vector2(0, 0),
+&"hint": 0,
+&"hint_string": "",
+&"type": -1
+}
+})
 metadata/_custom_type_script = "uid://0q4oe8d3roq1"
 
+[node name="CallMoveDirection" type="Node" parent="BTRoot/BTParallel/Movement/BTSequence" unique_id=1983346963 node_paths=PackedStringArray("node", "getter_node")]
+script = ExtResource("6_oj2yp")
+node = NodePath("../../../../../MovementComponent")
+get_from_another_node = true
+advanced_set = true
+code_block = "movement_component.move_direction(false, navigation_component.get(\"direction\"))"
+getter_node = NodePath("../../../../../NavigationComponent")
+metadata/_custom_type_script = "uid://0q4oe8d3roq1"
+
+[node name="BTFallback" type="Node" parent="BTRoot/BTParallel" unique_id=235227847]
+script = ExtResource("4_j67q1")
+metadata/_custom_type_script = "uid://dglbq0nykq7cm"
+
 [node name="Legs" type="AnimatedSprite2D" parent="." unique_id=841862360]
-visible = false
 position = Vector2(-84, -144)
 sprite_frames = ExtResource("2_i5s7n")
 animation = &"guard_legs-idle"
@@ -82,7 +147,6 @@ autoplay = "guard_legs-idle"
 centered = false
 
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=1842930841]
-visible = false
 position = Vector2(-107, -267)
 sprite_frames = ExtResource("2_i5s7n")
 animation = &"guard_legs-idle"

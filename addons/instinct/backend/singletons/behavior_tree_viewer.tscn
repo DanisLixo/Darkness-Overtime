@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://clxgo67lhyl4q"]
+
+[ext_resource type="Script" uid="uid://6022ql1ddpou" path="res://addons/instinct/backend/singletons/behavior_tree_viewer.gd" id="1_2xve2"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=745421575]
+script = ExtResource("1_2xve2")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=947751463]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+alignment_horizontal = 0
+alignment_vertical = 0
+
+[node name="FoldableContainer" type="FoldableContainer" parent="AspectRatioContainer" unique_id=504824255]
+layout_mode = 2
+folded = true
+title = "BehaviorTreeViewer"
+
+[node name="TabContainer" type="TabContainer" parent="AspectRatioContainer/FoldableContainer" unique_id=1073012200]
+visible = false
+layout_mode = 2
+deselect_enabled = true

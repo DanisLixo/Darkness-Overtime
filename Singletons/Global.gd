@@ -41,4 +41,17 @@ func _process(_delta: float) -> void:
 	
 func handle_mouse() -> void:
 	mouse.global_position = get_viewport().get_mouse_position()
+
+
+func get_closest_string(target: String, candidates: Array[String]) -> String:
+	var best_match := ""
+	var highest_score := -1.0
+	var clean_target := target.to_lower()
 	
+	for candidate in candidates:
+		var score := clean_target.similarity(candidate.to_lower())
+		if score > highest_score:
+			highest_score = score
+			best_match = candidate
+			
+	return best_match

@@ -10,7 +10,7 @@ signal effect_deleted(effect:StatusEffect)
 
 var effects: Dictionary[StatusEffect, StringName]
 var items : Array[ItemData]
-var components : Dictionary[StringName, Node]
+var component_stats : Dictionary[StringName, ComponentStats]
 
 var value_defaults : Dictionary[StringName, Variant] = {
 	"parent.scale": Vector2(1., 1.),
@@ -19,12 +19,37 @@ var value_defaults : Dictionary[StringName, Variant] = {
 var value_statics : Dictionary[StringName, Variant]
 var effect_overrides : Dictionary[StringName, Variant]
 
+static var property_list : Dictionary[StringName, Array]
+
 func _ready() -> void:
 	_register_components.call_deferred()
 
 func _physics_process(delta: float) -> void:
 	for effect in effects:
 		effect._tick(delta)
+
+static func _static_init() -> void:
+	var global_classes: Array[Dictionary] = ProjectSettings.get_global_class_list()
+	var class_scripts : Array[Dictionary]
+	
+	var parent_map: Dictionary[StringName, StringName] = {}
+	for class_info in global_classes:
+		parent_map[class_info.class] = class_info.base
+
+	for class_info in global_classes:
+		var current_base: StringName = class_info.base
+
+		while current_base != &"":
+			if current_base == &"ComponentStats":
+				class_scripts.append(class_info)
+				break
+			current_base = parent_map.get(current_base, &"")
+			
+	for script in class_scripts:
+		var script_instance : Script = load(script.path)
+		var prop_list = script_instance.get_script_property_list()
+		property_list.set(script.class, prop_list)
+		
 
 func _register_components():
 	for node : Node in parent.get_children().filter(func(node): return !(node is StatusEffectsHandler)):
@@ -35,11 +60,10 @@ func _register_components():
 				
 			for prop in node.get_property_list():
 				if node.get(prop.name) is ComponentStats:
-					components.set(node.get_script().get_global_name(), node)
+					component_stats.set(node.get(prop.name).get_script().get_global_name(), node.get(prop.name))
 					for key in node.get(prop.name)._register_values():
 						var new_key : StringName = StringName("%s.%s" %[node.get(prop.name).get_script().get_global_name(), key])
 						value_defaults.set(new_key, node.get(prop.name)._register_values()[key])
-			components.set(node.get_script().get_global_name(), node)
 	
 	_rebuild_static()
 
@@ -88,3 +112,122 @@ func _sort_priority() -> Array[StatusEffect]:
 		return a.effect_priority < b.effect_priority
 		)
 	return _sorted_arr
+
+
+func get_default_property(class_type : Script, variable : StringName) -> Variant:
+	if not script_inherits_from(class_type, ComponentStats):
+		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
+		return null
+	var prop_list = property_list.get(class_type.get_global_name())
+	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
+	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	if not class_in_self:
+		push_error(class_type.get_global_name() + " not in " + parent.name)
+		return null
+		
+	if name_in_class:
+		return value_defaults[class_type.get_global_name() + "." + variable]
+	else:
+		var prop_names : Array[String]
+		for prop in prop_list:
+			prop_names.append(prop.name)
+		push_error(variable + " not found in class " + class_type.get_global_name() + "(Did you mean %s?)" % Global.get_closest_string(variable, prop_names))
+	return null
+
+
+func get_static_property(class_type : Script, variable : StringName) -> Variant:
+	if not script_inherits_from(class_type, ComponentStats):
+		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
+		return null
+	var prop_list = property_list.get(class_type.get_global_name())
+	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
+	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	if not class_in_self:
+		push_error(class_type.get_global_name() + " not in " + parent.name)
+		return null
+		
+	if name_in_class:
+		return value_statics[class_type.get_global_name() + "." + variable]
+	else:
+		var prop_names : Array[String]
+		for prop in prop_list:
+			prop_names.append(prop.name)
+		push_error(variable + " not found in class " + class_type.get_global_name() + "(Did you mean %s?)" % Global.get_closest_string(variable, prop_names))
+	return null
+
+
+static func get_override_property(class_type : Script, variable : StringName, override_properties : Dictionary[StringName, Variant]):
+	if not script_inherits_from(class_type, ComponentStats):
+		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
+		return null
+	var prop_list = property_list.get(class_type.get_global_name())
+	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
+	if name_in_class:
+		return override_properties[class_type.get_global_name() + "." + variable]
+	else:
+		var prop_names : Array[String]
+		for prop in prop_list:
+			prop_names.append(prop.name)
+		push_error(variable + " not found in class " + class_type.get_global_name() + "(Did you mean %s?)" % Global.get_closest_string(variable, prop_names))
+	return null
+
+
+func set_default_property(class_type : Script, variable : StringName, new_value : Variant):
+	if not script_inherits_from(class_type, ComponentStats):
+		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
+		return 
+	var prop_list = property_list.get(class_type.get_global_name())
+	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
+	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	if not class_in_self:
+		push_error(class_type.get_global_name() + " not in " + parent.name)
+		return 
+	if name_in_class:
+		var variable_type = typeof(value_statics[class_type.get_global_name() + "." + variable])
+		if typeof(new_value) == variable_type:
+			value_defaults[class_type.get_global_name() + "." + variable] = new_value
+		else:
+			push_error("Type of new_value (" + type_string(typeof(new_value)) + \
+			") is not the same as " + variable + "(" + type_string(variable_type) + ")")
+	else:
+		var prop_names : Array[String]
+		for prop in prop_list:
+			prop_names.append(prop.name)
+		push_error(variable + " not found in class " + class_type.get_global_name() + "(Did you mean %s?)" % Global.get_closest_string(variable, prop_names))
+
+
+func set_static_property(class_type : Script, variable : StringName, new_value : Variant):
+	if not script_inherits_from(class_type, ComponentStats):
+		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
+		return 
+	var prop_list = property_list.get(class_type.get_global_name())
+	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
+	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	if not class_in_self:
+		push_error(class_type.get_global_name() + " not in " + parent.name)
+		return 
+	if name_in_class:
+		var variable_type = typeof(value_statics[class_type.get_global_name() + "." + variable])
+		if typeof(new_value) == variable_type:
+			value_statics[class_type.get_global_name() + "." + variable] = new_value
+		else:
+			push_error("Type of new_value (" + type_string(typeof(new_value)) + \
+			") is not the same as " + variable + "(" + type_string(variable_type) + ")")
+	else:
+		var prop_names : Array[String]
+		for prop in prop_list:
+			prop_names.append(prop.name)
+		push_error(variable + " not found in class " + class_type.get_global_name() + "(Did you mean %s?)" % Global.get_closest_string(variable, prop_names))
+
+
+static func script_inherits_from(child_script: Script, parent_script: Script) -> bool:
+	if child_script == null or parent_script == null:
+		return false
+		
+	var current: Script = child_script
+	while current != null:
+		if current == parent_script:
+			return true
+		current = current.get_base_script()
+		
+	return false

@@ -1,4 +1,4 @@
-@icon("../icons/bt_cooldown.svg")
+@icon("../../icons/bt_cooldown.svg")
 class_name BTCooldown
 extends BTWrapper
 

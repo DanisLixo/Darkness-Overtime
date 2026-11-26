@@ -1,5 +1,5 @@
 @tool
-@icon("../icons/bt_method_call.svg")
+@icon("../../icons/bt_method_call.svg")
 ##[BTLeaf] that calls a method from any [Node]
 class_name BTMethodCall
 extends BTLeaf
@@ -16,6 +16,7 @@ extends BTLeaf
 
 @export_storage var arg_infos : Array[Dictionary] = []
 @export_storage var arg_values : Dictionary = {}
+@export_storage var arg_defaults : Dictionary = {}
 
 
 func _tick(delta : float) -> TickReturn:
@@ -37,6 +38,7 @@ func _method_changed() -> void:
 				var a : Dictionary = m.args[i]
 				if has_arg_default(m, i):
 					set("arguments/" + a.name, get_arg_default(m, i))
+					arg_defaults["arguments/" + a.name] = get_arg_default(m, i)
 					arg_values["arguments/" + a.name] = get_arg_default(m, i)
 				else:
 					arg_values[a.name] = null if a.type == TYPE_NIL else type_convert(null, a.type)
@@ -103,6 +105,14 @@ func get_arg_default(m : Dictionary, i : int) -> Variant:
 	if i < first_default:
 		return null
 	return m.default_args[i - first_default]
+	
+func _property_can_revert(property : StringName) -> bool:
+	return property.begins_with("arguments/")
+
+func _property_get_revert(property: StringName) -> Variant:
+	if property.begins_with("arguments/") and arg_defaults.has(property):
+		return arg_defaults.get(property)
+	return null
 	
 func _get(property : StringName) -> Variant:
 	if property.begins_with("arguments/"):

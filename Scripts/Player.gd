@@ -39,7 +39,9 @@ var debug_info : Dictionary[String, Variant] = {
 func _enter_tree() -> void:
 	Global.players[player_id] = self
 
+
 func _process(_delta: float) -> void:
+	print(effects_handler.get_default_property(MovementStats, &"walk_acceleration"))
 	if movement_component:
 		if (movement_component.get_face_direction().y == -1):
 			sprite.play("Y_idle-backwards")
