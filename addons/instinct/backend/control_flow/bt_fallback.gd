@@ -1,4 +1,4 @@
-@icon("../icons/bt_fallback.svg")
+@icon("../../icons/bt_fallback.svg")
 ##[BTControlFlow] that tries to run each child until one succeeds
 class_name BTFallback
 extends BTControlFlow

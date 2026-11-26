@@ -1,4 +1,4 @@
-@icon("../icons/bt_sequence.svg")
+@icon("../../icons/bt_sequence.svg")
 ##[BTControlFlow] that only succeeds if all children succeed
 class_name BTSequence
 extends BTControlFlow

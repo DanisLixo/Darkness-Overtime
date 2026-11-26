@@ -1,4 +1,4 @@
-@icon("../icons/bt_parallel.svg")
+@icon("../../icons/bt_parallel.svg")
 class_name BTParallel
 extends BTControlFlow
 
