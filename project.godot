@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Roguelike GAMES"
+config/name="Darnkess Overtime"
 run/main_scene="uid://cl5udwwuuhdiy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://fsvvdjd64kci"
 
 [audio]
 
