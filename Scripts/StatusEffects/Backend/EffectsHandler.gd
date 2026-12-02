@@ -172,7 +172,7 @@ static func get_override_property(class_type : Script, variable : StringName, ov
 	return null
 
 
-func set_default_property(class_type : Script, variable : StringName, new_value : Variant):
+func set_default_property(class_type : Script, variable : StringName, new_value : Variant, enforce_type : bool = false):
 	if not script_inherits_from(class_type, ComponentStats):
 		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
 		return 
@@ -184,7 +184,7 @@ func set_default_property(class_type : Script, variable : StringName, new_value 
 		return 
 	if name_in_class:
 		var variable_type = typeof(value_statics[class_type.get_global_name() + "." + variable])
-		if typeof(new_value) == variable_type:
+		if typeof(new_value) == variable_type and enforce_type:
 			value_defaults[class_type.get_global_name() + "." + variable] = new_value
 		else:
 			push_error("Type of new_value (" + type_string(typeof(new_value)) + \
@@ -223,7 +223,6 @@ func set_static_property(class_type : Script, variable : StringName, new_value :
 static func script_inherits_from(child_script: Script, parent_script: Script) -> bool:
 	if child_script == null or parent_script == null:
 		return false
-		
 	var current: Script = child_script
 	while current != null:
 		if current == parent_script:
