@@ -1,5 +1,5 @@
 @icon("../../icons/bt_leaf.svg")
-class_name BTLeaf
+@abstract class_name BTLeaf
 extends BehaviorTree
 
 
