@@ -1,3 +1,4 @@
+@icon("../../icons/bt_relocator.svg")
 class_name BTRelocator
 extends BTWrapper
 
