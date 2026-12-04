@@ -1,3 +1,4 @@
+@icon("../../icons/bt_weighted_selector.svg")
 @tool
 class_name BTWeightedSelector
 extends BTControlFlow

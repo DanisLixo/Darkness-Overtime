@@ -1,3 +1,4 @@
+@icon("../../icons/bt_random_selector.svg")
 class_name BTRandomSelector
 extends BTControlFlow
 

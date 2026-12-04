@@ -3,7 +3,6 @@ extends EditorPlugin
 
 func _enable_plugin() -> void:
 	# Add autoloads here.
-	add_autoload_singleton("BehaviorTreeViewer", "backend/singletons/behavior_tree_viewer.tscn")
 	pass
 
 
