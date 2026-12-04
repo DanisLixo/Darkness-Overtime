@@ -19,8 +19,6 @@ var time : float = 0
 func _ready() -> void:
 	print(self)
 	time = randf_range(0.0, updates_per_second)
-	if debug_mode:
-		BehaviorTreeViewer.add_behavior_tree(self)
 func _physics_process(delta: float) -> void:
 	time += delta
 	if time >= updates_per_second:

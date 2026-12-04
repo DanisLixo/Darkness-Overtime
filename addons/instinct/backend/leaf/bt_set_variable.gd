@@ -1,5 +1,5 @@
 @tool
-@icon("../../icons/bt_condition.svg")
+@icon("../../icons/bt_set_variable.svg")
 ##Runs a standard condition on a singular value from a node and returns [enum SUCCESS] or [enum FAILURE]
 ##
 ##The (second) most crucial node of [BehaviorTree]s, checks if a condition is true and returns 
