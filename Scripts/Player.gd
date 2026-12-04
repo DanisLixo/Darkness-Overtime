@@ -41,7 +41,6 @@ func _enter_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	print(velocity)
 	if movement_component:
 		if (movement_component.get_face_direction().y == -1):
 			sprite.play("Y_idle-backwards")
