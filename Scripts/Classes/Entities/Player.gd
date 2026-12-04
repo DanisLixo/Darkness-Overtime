@@ -43,7 +43,6 @@ func _enter_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	print(velocity)
 	if movement_component:
 		if (movement_component.direction.y == -1):
 			pass

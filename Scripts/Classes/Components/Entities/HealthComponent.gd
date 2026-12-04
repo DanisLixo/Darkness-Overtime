@@ -11,6 +11,9 @@ signal killed
 
 var current_health : int = 0
 
+func _init() -> void:
+	current_health = max_health
+
 func _ready() -> void:
 	add_to_group(&"StatusAffectable")
 	hurtbox.area_entered.connect(on_hitbox_entered.bind())
