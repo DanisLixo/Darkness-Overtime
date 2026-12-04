@@ -7,7 +7,9 @@ extends BTLeaf
 @export var node : Node:
 	set(new_value):
 		node = new_value
-		method = &""
+		if not node:
+			method = &""
+
 		
 @export var method : StringName:
 	set(new_value):

@@ -17,12 +17,14 @@ extends BehaviorTree
 var time : float = 0
 	
 func _ready() -> void:
-	print(self)
+	updates_per_second = 1. / tick_speed
 	time = randf_range(0.0, updates_per_second)
+	
 func _physics_process(delta: float) -> void:
 	time += delta
 	if time >= updates_per_second:
-		if child and debug_mode:
-			var status = child._tick(delta)
-			print_debug(TickReturn.keys()[status])
+		if child:
+			var status = child._tick(time)
+			if debug_mode:
+				print_debug(TickReturn.keys()[status])
 		time -= updates_per_second

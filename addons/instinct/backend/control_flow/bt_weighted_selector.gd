@@ -9,6 +9,7 @@ var children_props : Dictionary[String, BehaviorTree]
 @export_storage var children_weights : Dictionary[String, float]
 
 func _ready() -> void:
+	get_tree_children()
 	random_generator = RandomNumberGenerator.new()
 	if Engine.is_editor_hint():
 		child_order_changed.connect(_tree_changed)

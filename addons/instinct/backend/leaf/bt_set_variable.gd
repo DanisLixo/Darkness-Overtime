@@ -95,6 +95,7 @@ func _tick(delta : float) -> TickReturn:
 		code_expression.execute([node, getter_node], self)
 		if not code_expression.has_execute_failed():
 			return TickReturn.SUCCESS
+		return TickReturn.FAILURE
 	
 	if not get_from_another_node:
 		node.set(variable, new_value)
