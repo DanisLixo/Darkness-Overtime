@@ -46,7 +46,6 @@ import/canvas_textures/default_texture_filter=2
 
 Players="Players"
 Items=""
-Enemies=""
 
 [gui]
 
@@ -270,20 +269,14 @@ debug_key={
 [layer_names]
 
 2d_physics/layer_1="players"
-3d_physics/layer_1="Player"
 2d_physics/layer_2="players_hurtbox"
-3d_physics/layer_2="Items"
 2d_physics/layer_3="enemies"
-3d_physics/layer_3="Enemies"
 2d_physics/layer_4="enemies_hurtbox"
 2d_physics/layer_5="collisions"
-3d_physics/layer_5="Terrain"
 2d_physics/layer_6="items"
 2d_physics/layer_7="player_hitboxes"
 2d_physics/layer_8="enemy_hitboxes"
 2d_physics/layer_9="Player (Airborne)"
-3d_physics/layer_9="PlayerHurtbox"
-3d_physics/layer_10="EnemyHurtbox"
 
 [physics]
 
