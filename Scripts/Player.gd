@@ -12,7 +12,7 @@ extends CharacterBody3D
 @export var movement_component : MovementComponent
 @export var input_component : InputComponent
 @export var state_machine : StateMachine
-@export var effects_handler: StatusEffectsHandlerNew
+@export var effects_handler: StatusEffectsHandler
 @export var health_component: HealthComponent
 
 var size_mult : float = 1.0
@@ -67,7 +67,8 @@ func update_debug() -> void:
 		elif (key.contains("physics")):
 			debug_info[key] = get_physics_process_delta_time()
 		elif (key.contains("shot")):
-			debug_info[key] = gun.get(key)
+			#debug_info[key] = gun.get(key)
+			pass
 		elif (key.contains("effects")):
 			if (effects_handler == null):
 				continue

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cf1c007sbl7jr"]
 
-[ext_resource type="Script" uid="uid://bh4wcjm1q523n" path="res://Scenes/Prefabs/UI/shop_item_info_label.gd" id="1_oxq1t"]
-[ext_resource type="Script" uid="uid://bvmwa4iq00r1g" path="res://Scripts/UI/Extensions/AutoScrollContainer.gd" id="2_mm5tv"]
+[ext_resource type="Script" uid="uid://bh4wcjm1q523n" path="res://Scenes/shop_item_info_label.gd" id="1_oxq1t"]
+[ext_resource type="Script" uid="uid://bvmwa4iq00r1g" path="res://Scripts/States/Extensions/AutoScrollContainer.gd" id="2_mm5tv"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_akw8a"]
 grow_begin = 0.0
