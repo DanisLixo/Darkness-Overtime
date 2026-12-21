@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://f7sq6tjj3v75"]
+
+[ext_resource type="PackedScene" uid="uid://sg8ldumuyasg" path="res://Scenes/Levels/BaseLevel.tscn" id="1_7bofo"]
+[ext_resource type="PackedScene" uid="uid://di1x8xdkhcq4h" path="res://Scenes/Prefabs/Entities/Items/BasicItem.tscn" id="2_m1c0q"]
+[ext_resource type="PackedScene" uid="uid://h6pxueu44h44" path="res://Scenes/Prefabs/Entities/Enemies/Chaser.tscn" id="3_4sl7d"]
+[ext_resource type="PackedScene" uid="uid://cw3j2o5b37mwn" path="res://Scenes/Prefabs/Entities/Enemies/Protector.tscn" id="4_6mbb3"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_35bvv"]
+vertices = PackedVector3Array(-21, 1, -18.5, -21, 1, 18.5, 21, 1, 18.5, 21, 1, -18.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+geometry_parsed_geometry_type = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_7btou"]
+size = Vector3(43, 1, 38)
+
+[node name="BaseLevel" unique_id=2007207871 instance=ExtResource("1_7bofo")]
+
+[node name="Room" parent="Rooms" parent_id_path=PackedInt32Array(940856060) index="0" unique_id=1486969337]
+camera_properties = {
+"copy_y_position": false,
+"force_follow_player": false,
+"size": 20.0
+}
+
+[node name="StaticBody3D" parent="Rooms/Room" index="0" unique_id=156685725]
+transform = Transform3D(2.871, 0, 0, 0, 0.1, 0, 0, 0, 1.885, 0, 0, 0)
+metadata/_edit_group_ = true
+
+[node name="StaticBody3D2" parent="Rooms/Room" index="1" unique_id=1654236897]
+transform = Transform3D(-4.3711378e-08, -0.99999994, -1.6726032e-07, 0.99999994, -4.3711385e-08, 1.6726032e-07, -8.742277e-08, -8.742277e-08, 1.9132351, -21.24582, 8, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" parent="Rooms/Room/StaticBody3D2" index="0" unique_id=559789150]
+transform = Transform3D(1, 5.3731535e-16, 0, 5.3731366e-16, 1, 0, 0, 0, 1, -0.15500045, 0, 0)
+
+[node name="StaticBody3D3" parent="Rooms/Room" index="2" unique_id=1972909214]
+transform = Transform3D(-4.3711378e-08, -0.99999994, -1.7139692e-07, 0.99999994, -4.3711385e-08, 1.7139692e-07, -8.742277e-08, -8.742277e-08, 1.9605522, 21.996012, 8, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" parent="Rooms/Room/StaticBody3D3" index="0" unique_id=781888298]
+transform = Transform3D(1, 5.3731535e-16, 0, 5.3731366e-16, 1, 0, 0, 0, 1, -0.15500045, 0, 0)
+
+[node name="StaticBody3D4" parent="Rooms/Room" index="3" unique_id=598221090]
+transform = Transform3D(-8.742277e-08, -4.3711385e-08, 2.4414139, 0.9999999, -4.3711385e-08, 2.1343519e-07, 4.371138e-08, 0.99999994, 1.0671759e-07, 0, 8, -19.390175)
+metadata/_edit_group_ = true
+
+[node name="StaticBody3D5" parent="Rooms/Room" index="4" unique_id=974284688]
+transform = Transform3D(-8.742276e-08, -4.3711385e-08, 3.02555, 0.9999998, -4.3711385e-08, 2.6450198e-07, 4.3711378e-08, 0.99999994, 1.3225099e-07, 0, 8, 17.170307)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" parent="Rooms/Room/StaticBody3D5" index="1" unique_id=457327960]
+transform = Transform3D(1, 0, 1.9106853e-15, 0, 1, 0, 1.9106855e-15, 0, 1, -0.15500045, 0, 0)
+
+[node name="Items" type="Node" parent="." index="2" unique_id=69791194]
+
+[node name="BasicItem" parent="Items" index="0" unique_id=305785290 instance=ExtResource("2_m1c0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.362068, 1.3281155, 0)
+
+[node name="Enemies" type="Node" parent="." index="3" unique_id=1017671460]
+
+[node name="Chaser" parent="Enemies" index="0" unique_id=356979273 instance=ExtResource("3_4sl7d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5034065, 0.050048828, -3.5628753)
+
+[node name="Protector" parent="Enemies" index="1" unique_id=1789789926 instance=ExtResource("4_6mbb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.581427, 1.7896607, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Enemies" index="2" unique_id=1910070174]
+navigation_mesh = SubResource("NavigationMesh_35bvv")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Enemies/NavigationRegion3D" index="0" unique_id=2105835654]
+radius = 4.55
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemies/NavigationRegion3D" index="1" unique_id=718959033]
+visible = false
+mesh = SubResource("BoxMesh_7btou")
+
+[node name="Camera3D" parent="." index="5" unique_id=2011978425]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 25, 0)
+v_offset = -24.0
+
+[editable path="Rooms/Room"]

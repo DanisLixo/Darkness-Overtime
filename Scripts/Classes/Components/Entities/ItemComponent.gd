@@ -1,16 +1,10 @@
 ##ItemComponent, includes a StatusEffectResource and an Icon, should be paired with a Sprite2D and a PlayerDetectorArea
 class_name ItemComponent
-extends Area2D
+extends PlayerDetectorArea3D
 
 @export var effects: Array[StatusEffect]
-@export var icon: Texture2D = load("res://Resources/Items/PlaceholderBurger.tres").sprite_texture
 
-func _ready() -> void:
-	set_collision_layer_value(1, false)
-	set_collision_mask_value(2, true)
-	body_entered.connect(on_player_entered.bind())
-	add_to_group("Items")
+signal collected(player: Player, effects: Array[StatusEffect])
 	
 func on_player_entered(player: Player) -> void:
-	player.effects_handler.update_effects(effects)
-	get_parent().queue_free()
+	collected.emit(player, effects)

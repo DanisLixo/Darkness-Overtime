@@ -1,19 +1,21 @@
 class_name NavigationComponent
-extends NavigationAgent2D
+extends NavigationAgent3D
 
 @export var timer : Timer
-var parent : CharacterBody2D
+var parent : CharacterBody3D
 var direction : Vector2
-var target : Node2D
+var target : Node3D
 
 func _ready() -> void:
 	timer.start()
-	parent = get_parent() as CharacterBody2D
+	parent = get_parent()
 	timer.timeout.connect(on_timer_timeout)
 
 func _physics_process(_delta: float) -> void:
 	if parent:
-		direction = parent.global_position.direction_to(get_next_path_position())
+		print(parent.global_position.direction_to(get_next_path_position()))
+		direction.x = parent.global_position.direction_to(get_next_path_position()).x
+		direction.y = parent.global_position.direction_to(get_next_path_position()).z
 
 func on_timer_timeout():
 	if target:

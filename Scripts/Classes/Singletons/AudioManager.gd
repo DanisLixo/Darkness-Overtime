@@ -31,7 +31,7 @@ var sfxLibrary := AUDIO_LIBRARY.sfx.duplicate(true)
 var queuedSfxs := []
 var activeSfxs := {}
 
-func play_sfx(streamName = "", isAmbience := false, position := Vector2.ZERO, pitch := 1.0, canOverlap := true) -> void:
+func play_sfx(streamName = "", isAmbience := false, position := Vector3.ZERO, pitch := 1.0, canOverlap := true) -> void:
 	if !sfxLibrary.has(streamName):
 		printerr("Som nao encontrado na biblioteca.")
 		return
@@ -42,7 +42,7 @@ func play_sfx(streamName = "", isAmbience := false, position := Vector2.ZERO, pi
 	if streamName is String:
 		if activeSfxs.has(streamName):
 			activeSfxs[streamName].queue_free()
-	var player = AudioStreamPlayer2D.new()
+	var player = AudioStreamPlayer3D.new()
 	player.global_position = position
 	var stream = streamName
 	if streamName is String:
@@ -63,9 +63,9 @@ func play_sfx(streamName = "", isAmbience := false, position := Vector2.ZERO, pi
 	player.queue_free()
 
 func play_global_sfx(streamName = "", isAmbience := false, pitch := 1.0) -> void:
-	if get_viewport().get_camera_2d() == null:
+	if get_viewport().get_camera_3d() == null:
 		return
-	play_sfx(streamName, isAmbience, get_viewport().get_camera_2d().get_screen_center_position(), pitch)
+	play_sfx(streamName, isAmbience, get_viewport().get_camera_3d().get_screen_center_position(), pitch)
 
 func kill_sfx(sfxName := "") -> void:
 	if activeSfxs.has(sfxName):

@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://dam48k0ndb0at" path="res://Scripts/Classes/Singletons/Global.gd" id="1_6yl2a"]
 [ext_resource type="Texture2D" uid="uid://cyptratv0uyxe" path="res://Assets/Sprites/UI/cursor.png" id="2_uavi6"]
+[ext_resource type="PackedScene" uid="uid://ds6kpw71jkomh" path="res://Scenes/UI/GameHUD.tscn" id="3_ewfda"]
 
 [node name="Global" type="Node" unique_id=187146055]
 script = ExtResource("1_6yl2a")
 
+[node name="HUD" parent="." unique_id=1311956805 instance=ExtResource("3_ewfda")]
+
 [node name="Mouse" type="CanvasLayer" parent="." unique_id=1060688791]
+layer = 256
 
 [node name="MouseSprite" type="Sprite2D" parent="Mouse" unique_id=1459798743]
 texture = ExtResource("2_uavi6")

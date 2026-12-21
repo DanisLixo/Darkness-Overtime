@@ -1,16 +1,15 @@
-extends CharacterBody2D
+class_name BulletClass
+extends BasicEnemy
 
-var SPEED := 320.0
-@export var hitbox_component : HitboxComponent
+var friendly: bool = true
+var SPEED := 2.0
 
 func _ready() -> void:
 	hitbox_component.area_entered.connect(hit_something.bind())
 
 func set_direction(direction: Vector2) -> void:
-	velocity = direction * SPEED
-
-func _physics_process(_delta: float) -> void:
-	move_and_slide()
+	velocity.x = direction.x * SPEED
+	velocity.z = direction.y * SPEED
 
 func hit_something(_body: Area2D) -> void:
 	explode()

@@ -11,8 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://bd21bf3hmdtbb" path="res://Assets/Sprites/Entities/Players/Y_Character/RightWalk.png" id="9_d732l"]
 [ext_resource type="Script" uid="uid://brgq3dbakcshh" path="res://Scripts/Classes/Components/FlashSpriteSetter.gd" id="10_giewg"]
 [ext_resource type="Script" uid="uid://d3h5v51k4ds7" path="res://Scripts/Classes/States/StateMachine.gd" id="10_mcrvr"]
-[ext_resource type="PackedScene" uid="uid://hqp6mnchgo70" path="res://Scenes/Prefabs/Entities/Helpers/Gun3D.tscn" id="11_gilxj"]
+[ext_resource type="PackedScene" uid="uid://hqp6mnchgo70" path="res://Scenes/Prefabs/Entities/Helpers/BasicGun.tscn" id="11_gilxj"]
 [ext_resource type="Script" uid="uid://bq5qq203jsqon" path="res://Scripts/Classes/Components/Entities/StepSounds.gd" id="11_ii3cq"]
+[ext_resource type="PackedScene" uid="uid://dfj58ebr6hii2" path="res://Scenes/Prefabs/Entities/Enemies/Projectiles/BasicBullet.tscn" id="11_l41ym"]
 [ext_resource type="Script" uid="uid://d0t7j4g0qcxbh" path="res://Scripts/Classes/States/Playables/Grounded.gd" id="11_mi6ep"]
 [ext_resource type="Script" uid="uid://dme6dy3oa41bv" path="res://Scripts/Classes/Components/Entities/MovementComponent.gd" id="12_mv3wl"]
 [ext_resource type="Script" uid="uid://bt0hjyj78g5b7" path="res://Scripts/Classes/States/Playables/NoClip.gd" id="12_odaym"]
@@ -968,8 +969,9 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_bhunq"]
 size = Vector3(1.67, 1, 2)
 
-[node name="Player" type="CharacterBody3D" unique_id=48374130 node_paths=PackedStringArray("interaction_area", "sprite_joint", "sprite", "movement_component", "input_component", "state_machine", "effects_handler", "health_component")]
+[node name="Player" type="CharacterBody3D" unique_id=48374130 node_paths=PackedStringArray("interaction_area", "sprite_joint", "sprite", "movement_component", "input_component", "state_machine", "effects_handler", "health_component") groups=["Players"]]
 collision_layer = 0
+collision_mask = 17
 script = ExtResource("1_mi6ep")
 interaction_area = NodePath("InteractionArea")
 sprite_joint = NodePath("SpriteJoint")
@@ -981,7 +983,7 @@ effects_handler = NodePath("StatusEffectsHandler")
 health_component = NodePath("HealthComponent")
 
 [node name="SpriteJoint" type="Node3D" parent="." unique_id=651061085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1662738, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166, 0)
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
@@ -992,7 +994,7 @@ sprite_frames = SubResource("SpriteFrames_g5hvc")
 animation = &"idle_front"
 
 [node name="Gun" parent="SpriteJoint" unique_id=1485845476 instance=ExtResource("11_gilxj")]
-visible = false
+bullet_scene = ExtResource("11_l41ym")
 
 [node name="StateMachine" type="Node" parent="." unique_id=262594612 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("10_mcrvr")
@@ -1010,16 +1012,19 @@ script = ExtResource("12_odaym")
 metadata/_custom_type_script = "uid://7ej2yf2aog6i"
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1588297165]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0026677, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_34jd6")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="InteractionArea" type="Area3D" parent="." unique_id=1194164505]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017789423, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=192216803]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49703324, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_bhunq")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=24706409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+aabb = AABB(-0.5, -1, -0.5, 0.8, 2, 1)
 
 [node name="FlashSpriteSetter" type="Node" parent="." unique_id=495407527 node_paths=PackedStringArray("node_to_affect")]
 script = ExtResource("10_giewg")
@@ -1052,6 +1057,7 @@ effect_handler = NodePath("../StatusEffectsHandler")
 metadata/_custom_type_script = "uid://22436r0fxyq0"
 
 [node name="DebugBullshit" type="CanvasLayer" parent="." unique_id=185955113]
+visible = false
 
 [node name="Control" type="Control" parent="DebugBullshit" unique_id=2122554830]
 layout_mode = 3
@@ -1072,3 +1078,5 @@ grow_horizontal = 2
 grow_vertical = 2
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="off_screen_notify"]

@@ -15,5 +15,5 @@ func _process(_delta: float) -> void:
 	if health_component.current_health <= health_component.max_health / 2.:
 		effects_handler.set_default_value(&"MovementStats.walk_max_speed", 500)
 	
-func hit_player(player:Node2D):
+func hit_player(player: Player):
 	pass

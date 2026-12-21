@@ -62,8 +62,8 @@ func override_action(type: StatusEffect.ActionType) -> Dictionary[StringName, Va
 	effect_overrides = value_statics.duplicate(true)
 	for effect in _sort_priority():
 		effect.apply_dynamic(type)
-	parent.scale = effect_overrides.get("parent.scale")
-	parent.sprite.modulate = effect_overrides.get("parent.sprite.modulate")
+	parent.scale = effect_overrides.get("parent.scale", Vector3.ONE)
+	parent.sprite.modulate = effect_overrides.get("parent.sprite.modulate", Color.WHITE)
 	return effect_overrides
 
 func delete_effect(effect:StatusEffect):

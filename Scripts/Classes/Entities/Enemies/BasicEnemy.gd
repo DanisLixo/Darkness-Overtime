@@ -1,5 +1,6 @@
-class_name BasicEnemy extends CharacterBody2D
+class_name BasicEnemy extends CharacterBody3D
 
+@export var sprite: Node3D
 @export var health_component : HealthComponent
 @export var state_machine : StateMachine
 @export var movement_component : MovementComponent

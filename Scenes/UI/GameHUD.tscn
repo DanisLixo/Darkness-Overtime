@@ -5,7 +5,7 @@
 [node name="HUD" type="CanvasLayer" unique_id=1311956805]
 
 [node name="HealthBar" parent="." unique_id=1568179962 instance=ExtResource("1_bg7v8")]
-offset_left = 96.0
-offset_top = 16.0
-offset_right = 1056.0
-offset_bottom = 201.0
+offset_left = 78.0
+offset_top = -15.000005
+offset_right = 1038.0
+offset_bottom = 170.0

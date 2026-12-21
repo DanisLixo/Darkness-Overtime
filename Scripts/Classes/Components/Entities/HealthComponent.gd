@@ -14,7 +14,7 @@ func _ready() -> void:
 	add_to_group(&"StatusAffectable")
 	hurtbox.area_entered.connect(on_hitbox_entered.bind())
 
-func on_hitbox_entered(area:Area2D):
+func on_hitbox_entered(area:Area3D):
 	if area is HitboxComponent:
 		change_health(area.damage)
 

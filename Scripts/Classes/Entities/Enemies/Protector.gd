@@ -1,8 +1,8 @@
 extends BasicEnemy
 
-@export var protect_area : Area2D
+@export var protect_area : Area3D
 
-var current_allies : Array[Node2D]
+var current_allies : Array[Node3D]
 
 func _physics_process(delta: float) -> void:
 	super(delta)

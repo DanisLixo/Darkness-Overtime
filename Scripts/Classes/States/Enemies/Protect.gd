@@ -1,9 +1,9 @@
 extends State
 
-@export var sprite : AnimatedSprite2D
+@export var sprite : AnimatedSprite3D
 @export var movement_component : MovementComponent
 @export var navigation_component : NavigationComponent
-var target : Node2D
+var target : Node3D
 
 func process(_delta: float) -> void:
 	if target:
