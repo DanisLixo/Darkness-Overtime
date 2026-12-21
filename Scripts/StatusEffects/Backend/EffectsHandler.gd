@@ -176,7 +176,7 @@ static func get_override_property(class_type : Script, variable : StringName, ov
 		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
 		return null
 
-	var prop_list = property_list.get(class_type)
+	var prop_list = property_list.get(class_type.get_global_name())
 	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
 	if name_in_class:
 		return override_properties[class_type.get_global_name() + "." + variable]
@@ -192,10 +192,9 @@ func set_default_property(class_type : Script, variable : StringName, new_value 
 	if not script_inherits_from(class_type, ComponentStats):
 		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
 		return
-
-	var prop_list = property_list.get(class_type)
+	var prop_list = property_list.get(class_type.get_global_name())
 	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
-	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	var class_in_self : bool = component_stats.has(class_type)
 	if not class_in_self:
 		push_error(class_type.get_global_name() + " not in " + parent.name)
 		return 
@@ -221,9 +220,9 @@ func set_static_property(class_type : Script, variable : StringName, new_value :
 		push_error(class_type.get_global_name() + " is not an instance of ComponentStats")
 		return
 
-	var prop_list = property_list.get(class_type)
+	var prop_list = property_list.get(class_type.get_global_name())
 	var name_in_class : bool = not prop_list.filter(func(prop): return prop.name == variable).is_empty()
-	var class_in_self : bool = component_stats.has(class_type.get_global_name())
+	var class_in_self : bool = component_stats.has(class_type)
 
 	if not class_in_self:
 		push_error(class_type.get_global_name() + " not in " + parent.name)
