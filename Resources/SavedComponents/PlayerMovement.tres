@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MovementStats" format=3 uid="uid://dpohudqfc3jqh"]
+
+[ext_resource type="Script" uid="uid://dnx14uq16xs8b" path="res://Scripts/Classes/Components/Stats/MovementStats.gd" id="1_03ki8"]
+
+[resource]
+script = ExtResource("1_03ki8")
+jump_height = -12.5
+jump_gravity = 1.0
+walk_max_speed = 5.0
+walk_acceleration = 0.75
+walk_deceleration = 0.02
+run_max_speed = 7.5
+run_acceleration = 0.85
+run_deceleration = 0.325
+metadata/_custom_type_script = "uid://dnx14uq16xs8b"
