@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cw3j2o5b37mwn"]
+
+[ext_resource type="Script" uid="uid://c8jq4etk6125x" path="res://Scripts/Classes/Entities/Enemies/Protector.gd" id="1_35bvv"]
+[ext_resource type="Script" uid="uid://d3h5v51k4ds7" path="res://Scripts/Classes/States/StateMachine.gd" id="2_35bvv"]
+[ext_resource type="SpriteFrames" uid="uid://cmb0w2rjyedk0" path="res://Assets/Sprites/Entities/Enemies/Placeholder/New/placeholder.res" id="2_ub3us"]
+[ext_resource type="Script" uid="uid://dtb4omvtcjdxc" path="res://Scripts/Classes/States/Enemies/Chase.gd" id="3_xy81j"]
+[ext_resource type="Script" uid="uid://b5nmyl0tesyfg" path="res://Scripts/Classes/States/Enemies/Protect.gd" id="4_vxaa3"]
+[ext_resource type="Script" uid="uid://5i164ln224uq" path="res://Scripts/Classes/Components/Entities/HitboxComponent.gd" id="6_enff3"]
+[ext_resource type="Script" uid="uid://qe1ln67biqwt" path="res://Scripts/Classes/Components/Entities/NavigationComponent.gd" id="7_mwrid"]
+[ext_resource type="Script" uid="uid://22436r0fxyq0" path="res://Scripts/Classes/Components/Entities/HealthComponent.gd" id="8_pqpad"]
+[ext_resource type="Script" uid="uid://dme6dy3oa41bv" path="res://Scripts/Classes/Components/Entities/MovementComponent.gd" id="9_y0463"]
+[ext_resource type="Script" uid="uid://dnx14uq16xs8b" path="res://Scripts/Classes/Components/Stats/MovementStats.gd" id="10_qxhj6"]
+[ext_resource type="Script" uid="uid://mooii5d2x7aq" path="res://Scripts/Parts/EffectsHandler.gd" id="11_ewmn3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3lbbv"]
+size = Vector3(0.75, 0.5, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rl6hv"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahlp1"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ik4di"]
+radius = 3.0
+
+[sub_resource type="Resource" id="Resource_3lgl1"]
+script = ExtResource("10_qxhj6")
+jump_height = 350.0
+jump_gravity = 9.8
+walk_max_speed = 300.0
+walk_acceleration = 35.0
+walk_deceleration = 40.0
+run_max_speed = 500.0
+run_acceleration = 35.0
+run_deceleration = 75.0
+metadata/_custom_type_script = "uid://dnx14uq16xs8b"
+
+[node name="Protector" type="CharacterBody3D" unique_id=1789789926 node_paths=PackedStringArray("protect_area", "sprite", "health_component", "state_machine", "movement_component", "hitbox_component", "effects_handler")]
+script = ExtResource("1_35bvv")
+protect_area = NodePath("ProtectArea")
+sprite = NodePath("Sprite")
+health_component = NodePath("HealthComponent")
+state_machine = NodePath("StateMachine")
+movement_component = NodePath("MovementComponent")
+hitbox_component = NodePath("HitboxComponent")
+effects_handler = NodePath("StatusEffectsHandler")
+metadata/_custom_type_script = "uid://cphnptp8uddne"
+
+[node name="StateMachine" type="Node" parent="." unique_id=356396351 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_35bvv")
+initial_state = NodePath("Protect")
+metadata/_custom_type_script = "uid://d3h5v51k4ds7"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=882428114 node_paths=PackedStringArray("sprite", "movement_component", "navigation_component")]
+script = ExtResource("3_xy81j")
+sprite = NodePath("../../Sprite")
+movement_component = NodePath("../../MovementComponent")
+navigation_component = NodePath("../../NavigationComponent")
+metadata/_custom_type_script = "uid://bxd23uucghluo"
+
+[node name="Protect" type="Node" parent="StateMachine" unique_id=592018372 node_paths=PackedStringArray("sprite", "movement_component", "navigation_component")]
+script = ExtResource("4_vxaa3")
+sprite = NodePath("../../Sprite")
+movement_component = NodePath("../../MovementComponent")
+navigation_component = NodePath("../../NavigationComponent")
+metadata/_custom_type_script = "uid://bxd23uucghluo"
+
+[node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=326055413]
+billboard = 1
+sprite_frames = ExtResource("2_ub3us")
+animation = &"walk_front"
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=216046203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_3lbbv")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1086973174]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1128250017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_rl6hv")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=272696862]
+script = ExtResource("6_enff3")
+metadata/_custom_type_script = "uid://5i164ln224uq"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=1993183888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ahlp1")
+
+[node name="ProtectArea" type="Area3D" parent="." unique_id=344679681]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProtectArea" unique_id=2142300797]
+shape = SubResource("SphereShape3D_ik4di")
+
+[node name="NavigationComponent" type="NavigationAgent3D" parent="." unique_id=1985014794 node_paths=PackedStringArray("timer")]
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(6.738305e-07, 0.75269306, 0.75269306, 1)
+debug_path_custom_point_size = 11.21
+script = ExtResource("7_mwrid")
+timer = NodePath("Timer")
+metadata/_custom_type_script = "uid://qe1ln67biqwt"
+
+[node name="Timer" type="Timer" parent="NavigationComponent" unique_id=229287418]
+process_callback = 0
+wait_time = 0.1
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2118324056 node_paths=PackedStringArray("hurtbox", "effect_handler")]
+script = ExtResource("8_pqpad")
+hurtbox = NodePath("../Hurtbox")
+effect_handler = NodePath("../StatusEffectsHandler")
+metadata/_custom_type_script = "uid://22436r0fxyq0"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=2073235735 node_paths=PackedStringArray("interaction_area", "effects_handler")]
+script = ExtResource("9_y0463")
+interaction_area = NodePath("../HitboxComponent")
+movement_stats = SubResource("Resource_3lgl1")
+effects_handler = NodePath("../StatusEffectsHandler")
+metadata/_custom_type_script = "uid://dme6dy3oa41bv"
+
+[node name="StatusEffectsHandler" type="Node" parent="." unique_id=2137807556]
+script = ExtResource("11_ewmn3")
+metadata/_custom_type_script = "uid://mooii5d2x7aq"

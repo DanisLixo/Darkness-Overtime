@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bxpakx3ureqmy"]
+
+[node name="TilesetTest" type="Node" unique_id=307113924]
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1275604680]
