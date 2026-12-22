@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://t0fb411vkgjn" path="res://Assets/Sprites/Entities/Players/Y_Character/FrontWalk.png" id="7_se27i"]
 [ext_resource type="Texture2D" uid="uid://tls1rvf00tvd" path="res://Assets/Sprites/Entities/Players/Y_Character/LeftWalk.png" id="8_h6vtb"]
 [ext_resource type="Texture2D" uid="uid://bd21bf3hmdtbb" path="res://Assets/Sprites/Entities/Players/Y_Character/RightWalk.png" id="9_d732l"]
-[ext_resource type="Script" uid="uid://brgq3dbakcshh" path="res://Scripts/Classes/Components/FlashSpriteSetter.gd" id="10_giewg"]
 [ext_resource type="Script" uid="uid://d3h5v51k4ds7" path="res://Scripts/Classes/States/StateMachine.gd" id="10_mcrvr"]
 [ext_resource type="PackedScene" uid="uid://hqp6mnchgo70" path="res://Scenes/Prefabs/Entities/Helpers/BasicGun.tscn" id="11_gilxj"]
 [ext_resource type="Script" uid="uid://bq5qq203jsqon" path="res://Scripts/Classes/Components/Entities/StepSounds.gd" id="11_ii3cq"]
@@ -1025,13 +1024,6 @@ shape = SubResource("BoxShape3D_bhunq")
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=24706409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 aabb = AABB(-0.5, -1, -0.5, 0.8, 2, 1)
-
-[node name="FlashSpriteSetter" type="Node" parent="." unique_id=495407527 node_paths=PackedStringArray("node_to_affect")]
-script = ExtResource("10_giewg")
-json_path = "res://Assets/Sprites/Y_character.json"
-node_to_affect = NodePath("../SpriteJoint/Sprite")
-property_name = "sprite_frames"
-metadata/_custom_type_script = "uid://brgq3dbakcshh"
 
 [node name="StepSounds" type="Node" parent="." unique_id=1063250884]
 script = ExtResource("11_ii3cq")

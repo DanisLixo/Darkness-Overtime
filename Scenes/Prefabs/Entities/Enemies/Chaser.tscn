@@ -38,11 +38,10 @@ collision_mask = 21
 script = ExtResource("1_w11f3")
 sprite = NodePath("Sprite")
 health_component = NodePath("HealthComponent")
+state_machine = NodePath("StateMachine")
 movement_component = NodePath("MovementComponent")
 hitbox_component = NodePath("HitboxComponent")
 effects_handler = NodePath("StatusEffectsHandler")
-bt_player = NodePath("BTPlayer")
-navigation_component = NodePath("NavigationComponent")
 
 [node name="StatusEffectsHandler" type="Node" parent="." unique_id=162353357]
 script = ExtResource("9_3ohhp")
@@ -112,6 +111,6 @@ movement_stats = SubResource("Resource_a417u")
 effects_handler = NodePath("../StatusEffectsHandler")
 metadata/_custom_type_script = "uid://dme6dy3oa41bv"
 
-[node name="StatusEffectsHandler" type="Node" parent="." unique_id=700240733]
+[node name="StatusEffectsHandler2" type="Node" parent="." unique_id=700240733]
 script = ExtResource("9_3ohhp")
 metadata/_custom_type_script = "uid://mooii5d2x7aq"

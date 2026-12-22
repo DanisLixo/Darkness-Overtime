@@ -20,7 +20,7 @@ func physics_process(delta: float) -> void:
 	handle_movement(delta)
 
 func on_floor() -> void:
-	handle_direction()
+	#handle_direction()
 	
 	if (InputComponent.player_action_just_pressed(InputComponent.Action.JUMP, player.player_id)):
 		movement_component.jump()

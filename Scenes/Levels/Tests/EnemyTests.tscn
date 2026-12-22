@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://sg8ldumuyasg" path="res://Scenes/Levels/BaseLevel.tscn" id="1_7bofo"]
 [ext_resource type="PackedScene" uid="uid://di1x8xdkhcq4h" path="res://Scenes/Prefabs/Entities/Items/BasicItem.tscn" id="2_m1c0q"]
 [ext_resource type="PackedScene" uid="uid://h6pxueu44h44" path="res://Scenes/Prefabs/Entities/Enemies/Chaser.tscn" id="3_4sl7d"]
-[ext_resource type="PackedScene" uid="uid://cw3j2o5b37mwn" path="res://Scenes/Prefabs/Entities/Enemies/Protector.tscn" id="4_6mbb3"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_35bvv"]
 vertices = PackedVector3Array(-21, 1, -18.5, -21, 1, 18.5, 21, 1, 18.5, 21, 1, -18.5)
@@ -61,10 +60,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.362068, 1.3281155, 0)
 [node name="Chaser" parent="Enemies" index="0" unique_id=356979273 instance=ExtResource("3_4sl7d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5034065, 0.050048828, -3.5628753)
 
-[node name="Protector" parent="Enemies" index="1" unique_id=1789789926 instance=ExtResource("4_6mbb3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.581427, 1.7896607, 0)
-
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Enemies" index="2" unique_id=1910070174]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Enemies" index="1" unique_id=1910070174]
 navigation_mesh = SubResource("NavigationMesh_35bvv")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Enemies/NavigationRegion3D" index="0" unique_id=2105835654]

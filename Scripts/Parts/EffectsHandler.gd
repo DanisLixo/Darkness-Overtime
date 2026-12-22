@@ -10,7 +10,7 @@ signal effect_deleted(effect:StatusEffect)
 @onready var parent: Node3D = get_parent()
 
 var effects: Dictionary[StatusEffect, StringName]
-var items : Array[ItemData]
+var items : Array[ItemResource]
 var component_stats : Dictionary[Script, ComponentStats]
 var components : Dictionary[Script, Node]
 
@@ -106,7 +106,7 @@ func delete_effect(effect:StatusEffect):
 	_rebuild_static()
 
 
-func add_item(item_data: ItemData):
+func add_item(item_data: ItemResource):
 	items.append(item_data)
 	update_effects(item_data.status_effects)
 
