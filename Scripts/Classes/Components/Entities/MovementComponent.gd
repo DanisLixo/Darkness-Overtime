@@ -5,7 +5,7 @@ extends Node
 
 @export var interaction_area : Area3D
 
-@export var movement_stats = MovementStats.new()
+@export var movement_stats : MovementStats
 
 @export var effects_handler : StatusEffectsHandlerNew = null
 

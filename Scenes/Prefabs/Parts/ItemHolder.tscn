@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://cnoc8l3rjd5j8"]
 
-[ext_resource type="Script" uid="uid://3hv0xi1uyv1m" path="res://Scripts/Parts/Shop/ItemHolder.gd" id="1_uj37q"]
-[ext_resource type="Script" path="res://Scripts/UI/Inventory/SlotItem.gd" id="2_gst15"]
+[ext_resource type="Script" uid="uid://3hv0xi1uyv1m" path="res://Scripts/Parts/Shop/ItemHolder.gd" id="2_gst15"]
 [ext_resource type="Texture2D" uid="uid://bv34md6ju640y" path="res://Assets/Sprites/UI/Shops/Placeholder/Scenario/ItemHolder.png" id="2_uj37q"]
 
 [node name="ItemHolder" type="Button" unique_id=142022135]
 custom_minimum_size = Vector2(256, 256)
 offset_right = 256.0
 offset_bottom = 256.0
-script = ExtResource("1_uj37q")
+script = ExtResource("2_gst15")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1071246234]
 layout_mode = 1
@@ -40,8 +39,6 @@ size_flags_vertical = 3
 mouse_filter = 2
 stretch_mode = 3
 script = ExtResource("2_gst15")
-iconMode = 2
-metadata/_custom_type_script = "uid://qms6siuk0cho"
 
 [node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1973460436]
 layout_mode = 2

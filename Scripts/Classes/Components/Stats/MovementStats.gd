@@ -12,5 +12,3 @@ extends ComponentStats
 @export var run_max_speed : float = 0.0
 @export var run_acceleration : float =  0.0
 @export var run_deceleration: float = 0.0
-
-# 67

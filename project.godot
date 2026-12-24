@@ -10,8 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Darnkess Overtime"
-run/main_scene="uid://cl5udwwuuhdiy"
+config/name="Darkness Overtime"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="uid://fsvvdjd64kci"
 
